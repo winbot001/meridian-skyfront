@@ -1,0 +1,186 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="theme-color" content="#06101d"><meta name="description" content="驾驶 H–07 迎战云海机群，击毁升空要塞，或沿峡湾低空突防。"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20color%3D%22%2379dbff%22%20viewBox%3D%220%200%2060%2036%22%20fill%3D%22currentColor%22%3E%3Cpath%20d%3D%22M0%203h21l7%2026-10-14h-6zM60%203H39l-7%2026%2010-14h6z%22%2F%3E%3Cpath%20d%3D%22M25%203h10l-5%2018z%22%20fill%3D%22%23ff6f2b%22%2F%3E%3C%2Fsvg%3E"><link rel="modulepreload" href="./skyfront-837bee23b1d7.js"><title>MERIDIAN 3.0 · 子午线</title><style>*{box-sizing:border-box}body{margin:0;background:#07101d;color:white;overflow:hidden}canvas{display:block;width:100vw;height:100dvh}*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
+:root{--accent:#ff6c28;--safe:5.1vw;--aqua:#9fffff;color-scheme:dark}
+body{margin:0;color:white;background:#05101c;overflow:hidden;font:16px Bahnschrift,'Segoe UI','Microsoft Yahei',sans-serif}
+body,button{touch-action:none}
+canvas{display:block;width:100vw;height:100dvh}
+[hidden],.hide,#ui:not([data-mode=menu]) .opening,#ui:not([data-mode=menu]) .help,#ui:not([data-mode=menu]) #mobileHelp,#ui:not([data-mode=menu]) .shade,#ui:not([data-mode=game]) .game,#ui:not([data-mode=panel]) .modal,#ui:not([data-mode=photo]) #photo,[data-mode=photo] header{display:none!important}
+button{border:0;outline-offset:4px;color:inherit;background:none;font:inherit;cursor:pointer;pointer-events:auto;transition:filter .19s,background .19s,transform .19s}
+button:active{transform:scale(.962)}
+#ui,#boot,.shade,.modal{position:fixed;inset:0;pointer-events:none}
+#ui.transit{display:none}
+#ui{text-shadow:0 1px 9px #001229c7}
+#boot{display:grid;place-content:center;gap:20px;text-align:center;background:#06101d;font-size:13px;letter-spacing:.33em}
+#boot i{display:inline-block;background:var(--accent);transform:skewX(-23deg);margin:2px;width:9px;height:22px;animation:pulse .95s infinite alternate}
+#boot i:nth-child(2){animation-delay:.24s}#boot i:last-child{animation-delay:.48s}
+@keyframes pulse{0%{opacity:.18}100%{opacity:1}}
+#missions{position:absolute;top:4.8vh;left:50%;transform:translateX(-50%);display:flex;gap:0;background:rgba(1,14,29,.53);backdrop-filter:blur(13px);border-radius:4px}
+#missions button{height:42px;white-space:nowrap;padding:0 clamp(15px,1.61vw,34px);font-weight:600;color:#e7f5ffbf;letter-spacing:.109em;border-bottom:2px solid transparent;font-size:clamp(12px,.91vw,21px)}
+#missions button small{font-size:.82em;margin-right:.44em;font-weight:500}
+#missions button.active small{color:#ff934e}
+#missions button.active{border-color:var(--accent);background:#001322a6;color:white}
+#missions button:hover{background:#273a4d99}
+#instruments{position:fixed;inset:0;pointer-events:none}
+#ui:not([data-mode=menu]) #missions,#ui:not([data-mode=menu]) #airControls,.sea #airControls,.air #groundControls,.sea #instruments,.sea #evade,.sea #assistWing,.sea #rocket{display:none!important}
+.shade{background:radial-gradient(ellipse 61% 56% at 6% 83%,#020d1bd9 5%,#00112186 43%,transparent 78%),linear-gradient(#02091644,transparent 20%,transparent 74%,#020b1b66)}
+header{position:absolute;top:4.8vh;left:var(--safe);right:var(--safe);display:flex;justify-content:space-between;align-items:center;z-index:3}
+.brand,.tools,.actions,.over,.help,.help span,.thumb{display:flex;align-items:center}
+.brand{gap:1.02vw;line-height:1}
+.brand svg{width:clamp(36px,3vw,65px);filter:drop-shadow(0 2px 7px #00182d6b)}
+.brand span{font-size:clamp(16px,1.2vw,30px);font-weight:600;letter-spacing:.13em}
+.brand em{width:1px;height:15px;transform:skew(-19deg);background:#fffc}
+.brand small{font-size:clamp(11px,.82vw,22px);font-weight:500;color:#e6f0fa}
+.tools{gap:7px}
+.tools button{display:grid;place-items:center;height:39px;min-width:39px;background:#04102348;backdrop-filter:blur(9px);border:1px solid #e7fcff32;border-radius:3px;letter-spacing:.13em;font-weight:bold;font-size:12px}
+.tools button:hover{background:#182332ac}
+.tools svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.7}
+#quality{padding:0 13px}
+#music[aria-pressed=true] .off{display:none}#music[aria-pressed=false]{color:#ffb281}
+.opening{position:absolute;left:6.3vw;bottom:17.1vh;width:min(37.2vw,84vh)}
+.over{font-weight:600;font-size:clamp(14px,1.2vw,28px);line-height:1.1;gap:1.04em}
+.over i{width:1.81em;height:.18em;background:var(--accent);box-shadow:0 0 11px #fb662666}
+.over b{display:block;width:1px;height:.71em;background:#fffa}
+.over span{font:500 clamp(11px,.83vw,22px) 'Microsoft Yahei';color:#e5f0fd;letter-spacing:.18em}
+.word{width:100%;display:block;filter:drop-shadow(0 4px 12px #02132554);margin:2.04vh 0 4.7vh;transform:skewX(-7deg)}
+.actions{gap:clamp(12px,1.17vw,25px)}
+.actions button{display:flex;align-items:center;justify-content:center;gap:.81em;height:clamp(44px,3.66vw,88px);padding:0 1.61em;font-size:clamp(14px,1.04vw,26px);font-weight:700;letter-spacing:.15em;white-space:nowrap}
+.actions svg{width:1.3em;flex-shrink:0}
+.actions .primary{background:var(--accent);color:#0d1721;clip-path:polygon(0 0,100% 0,100% 76%,94% 100%,0 100%);min-width:11.7em}
+.primary svg{width:1.02em;margin-left:-.32em;fill:currentColor}
+.primary span{border:1px solid #32150570;border-radius:3px;font:600 .6em/1 Bahnschrift,Arial;letter-spacing:.11em;padding:.4em .48em .26em;margin-left:.69em}
+.primary:hover{background:#ff9848}
+.secondary{border:1px solid #d9f1ff82;background:#12233172;backdrop-filter:blur(10px)}
+.secondary:hover{background:#51657493}
+.help,#mobileHelp{position:absolute;bottom:5.6vh;left:6.3vw;gap:1.72vw;color:#def0ffce;font-size:clamp(12px,.83vw,19px)}
+.help span{gap:.23em}
+kbd{font:.95em Bahnschrift,Arial;border-radius:3px;min-width:1.77em;text-align:center;padding:.33em .44em .22em;border:1px solid #e9fbff62;background:#0d21384a;color:#e5f4ff}
+kbd:last-child{margin-right:.48em}
+.game{font-variant-numeric:tabular-nums}
+#left,#right{position:absolute;bottom:7vh;min-width:12.1vw;font-size:clamp(12px,.82vw,23px);letter-spacing:.15em}
+#left{left:var(--safe)}#right{right:var(--safe);text-align:right}
+#left strong,#score{font-weight:500;letter-spacing:.02em;font-size:clamp(28px,3.19vw,70px);font-variant-numeric:tabular-nums}
+#left i{font-style:normal}
+#auto{font-size:12px;color:var(--aqua);margin-bottom:10px}
+.bar{width:100%;height:5px;transform:skew(-20deg);background:#0b213b54;margin:.27em 0 .77em}
+.bar b,.rail i{display:block;background:var(--aqua);width:100%;height:100%}
+#boostBar,.rail i{background:#ff8c3c}
+.nav{position:absolute;top:5.4vh;left:50%;transform:translateX(-50%);text-align:center;letter-spacing:.19em;font-size:clamp(12px,.83vw,21px)}
+.rail{height:3px;width:18vw;background:#ecfaff55;margin:.72em auto}
+#km{font-weight:400;letter-spacing:.12em}
+#aim,#enemy{position:absolute;transform:translate(-50%,-50%);text-align:center}
+#aim i{position:absolute;width:13px;height:13px;transform:translate(-50%,-50%) rotate(45deg);border:1px solid #bfffff;background:#34dfed47}
+#aim span,#enemy span{position:absolute;left:50%;transform:translateX(-50%);font:bold 12px Bahnschrift,'Microsoft Yahei';letter-spacing:.1em;white-space:nowrap;background:#01202ea8;padding:5px 8px 3px;color:#bfffff}
+#enemy span{color:#ffb398;bottom:calc(100% + 6px);background:#2a0e0bb9}
+#enemy:before,#enemy:after,#enemy i:before,#enemy i:after{content:"";position:absolute;width:9px;height:9px;border:solid #ff6138}
+#enemy:before{top:0;left:0;border-width:2px 0 0 2px}
+#enemy:after{top:0;right:0;border-width:2px 2px 0 0}
+#enemy i:before{bottom:0;left:0;border-width:0 0 2px 2px}
+#enemy i:after{bottom:0;right:0;border-width:0 2px 2px 0}
+#tip,#notify,#photo{position:absolute;left:50%;transform:translateX(-50%);letter-spacing:.15em;font-size:clamp(13px,.99vw,24px);white-space:nowrap;line-height:1.8;text-align:center}
+#tip,#photo{bottom:6vh;background:#0212258c;padding:.37em 1.42em;border-bottom:1px solid #88daf769}
+#notify{top:20%;font-weight:bold}
+.modal{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding-left:8vw;background:linear-gradient(90deg,#04111af2,#05132696 41%,transparent)}
+.modal h1{font-size:clamp(32px,4.2vw,92px);letter-spacing:.09em;margin:.27em 0}
+#caption{color:var(--accent);font-size:16px;letter-spacing:.22em}
+#recap{margin:.61em 0 2.4em;color:#e6f5ff;white-space:pre-line;font:500 clamp(14px,1.01vw,24px)/2 'Microsoft Yahei';letter-spacing:.08em}
+#mobileHelp,.thumb{display:none}
+@media(pointer:coarse),(max-width:750px){
+ .thumb{display:flex;position:absolute;bottom:23%;right:4%;gap:8px}
+ .thumb button{background:#14233788;border:1px solid #dff9ff88;width:60px;height:60px;border-radius:50%;font-size:14px}
+ #mobileHelp{display:block}.help,.primary span{display:none}
+}
+@media(max-aspect-ratio: 4/3){.opening{width:46vw}.brand small,.brand em{display:none}.nav{top:12vh}.help{font-size:11px}}
+@media(max-aspect-ratio: 1/1){
+ .opening{width:85vw;bottom:12%}.actions button{min-width:0!important;padding:0 1em}
+ header{top:3vh}.tools{gap:3px}.brand{gap:8px}.nav{top:11vh}.rail{width:43vw}#tip{bottom:1vh;font-size:10px}
+ .shade{background:linear-gradient(transparent 54%,#041024cc 84%)}#missions{top:10vh}.thumb{bottom:18%;gap:4px}.thumb button{width:49px;height:49px;font-size:12px}.modal .actions{flex-wrap:wrap}#photo{font-size:11px}
+}
+@media(max-height:580px){.opening{bottom:12%}.help,#mobileHelp{display:none}header{top:3vh}#missions{top:3vh}#missions button{height:32px}.brand small,.brand em{display:none}.actions button{padding:0 1em;height:39px}.nav{top:3vh}#tip{bottom:2vh}.modal h1{font-size:30px}#recap{margin:.25em 0 1em;font-size:12px}.tools button{min-width:32px;height:32px}}
+
+
+#boot{z-index:10;background:radial-gradient(ellipse at 56% 140%,#164768 0%,#0c2239 38%,#06101d 80%);pointer-events:auto}
+#boot main{width:min(78vw,520px)}#boot .over{display:flex;align-items:center;letter-spacing:.21em;font-size:14px}
+#boot .over i{width:2em;height:3px;margin:0;animation:none}
+#boot .word{margin:22px 0 44px}#boot .track{height:3px;background:#fff2;transform:skew(-18deg)}
+#bar{background:#ff793c;height:100%;width:0;transition:width .16s ease-out}
+#boot .loadline{margin-top:16px;display:flex;justify-content:space-between;color:#c7e4f7;font-size:14px;letter-spacing:.12em;line-height:1.65}
+#percent{color:white;font-variant-numeric:tabular-nums}#retry{margin-top:24px;padding:13px 23px;font-size:16px;color:#0a1420;background:#ff792e}
+</style>
+<canvas></canvas>
+<div id="boot"><main><div class="over"><i></i>子　午　线　 /　 FLIGHT 03</div><svg viewBox="0 0 698 76" class="word" aria-label="MERIDIAN" fill="currentColor" fill-rule="evenodd">
+   <path d="M0 74V2h19l34 43L86 2h19v72H86V29L53 70 19 29v45ZM122 2h74l-6 15h-68zM122 30h64l-5 14h-40v15h55v15h-74zM213 74V2h63l14 13v21l-14 13h-6l23 25h-24l-22-25h-15v25zm19-57v17h35l5-5v-8l-5-4zM309 2h19v72h-19zM347 2h58l25 22v28l-25 22h-58zm19 15v42h31l14-13V30l-14-13zM448 2h19v72h-19zM481 74l43-72h21l43 72h-21l-7-12h-41l8-14h25l-18-30-32 56zM602 74V2h19l56 47V2h19v72h-18l-57-47v47Z"/>
+  </svg><div class="track"><div id="bar"></div></div><div class="loadline" role="status"><span id="stage">正在连接机库</span><span id="percent">0%</span></div><button id="retry" hidden>重新载入</button></main></div>
+<div id="ui" data-mode="menu" hidden>
+ <div class="shade"></div>
+ <header>
+  <div class="brand">
+    <svg viewBox="0 0 60 36" fill="currentColor"><path d="M0 3h21l7 26-10-14h-6zM60 3H39l-7 26 10-14h6z"/><path d="M25 3h10l-5 18z" fill="#ff6f2b"/></svg>
+    <span>H–07</span><em></em> <small id="region">霜 海 峡 湾</small>
+  </div>
+  <div class="tools">
+   <button id="quality" title="切换画质 (Q)">超清</button>
+   <button id="music" aria-pressed="true" title="仅听飞行与战斗音效 (N)"><svg viewBox="0 0 24 24"><path d="M9 17V6l11-2v11M9 9l11-2"/><ellipse cx="6" cy="17" rx="3" ry="2.3"/><ellipse cx="17" cy="15" rx="3" ry="2.3"/><path class="off" d="M3 3l18 18"/></svg></button>
+   <button id="sound" title="声音 (M)"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3Z" fill="currentColor" stroke="none"/><path id="wave" d="M15 9q3 3 0 6m3-9q6 6 0 12"/></svg></button>
+   <button id="fullscreen" title="全屏 (F)"><svg viewBox="0 0 24 24"><path d="M4 10V5h6m4 0h6v5m0 4v5h-6m-4 0H4v-5"/></svg></button>
+   <button class="game" id="pause" title="暂停 (Esc)"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></svg></button>
+  </div>
+ </header>
+ <nav id="missions">
+  <button id="seaBtn"><small>01</small> 峡湾突围</button><button id="skyBtn"><small>02</small> 云海猎杀</button>
+ </nav>
+ <section class="opening">
+  <div class="over"><i></i> 子　午　线 <b></b><span id="sortieTitle">02　/　云海猎杀</span></div>
+  <svg viewBox="0 0 698 76" class="word" aria-label="MERIDIAN" fill="currentColor" fill-rule="evenodd">
+   <path d="M0 74V2h19l34 43L86 2h19v72H86V29L53 70 19 29v45ZM122 2h74l-6 15h-68zM122 30h64l-5 14h-40v15h55v15h-74zM213 74V2h63l14 13v21l-14 13h-6l23 25h-24l-22-25h-15v25zm19-57v17h35l5-5v-8l-5-4zM309 2h19v72h-19zM347 2h58l25 22v28l-25 22h-58zm19 15v42h31l14-13V30l-14-13zM448 2h19v72h-19zM481 74l43-72h21l43 72h-21l-7-12h-41l8-14h25l-18-30-32 56zM602 74V2h19l56 47V2h19v72h-18l-57-47v47Z"/>
+  </svg>
+  <div class="actions">
+   <button class="primary" id="start"><svg viewBox="0 0 20 20"><path d="M4 2v16l13-8Z"/></svg>开始飞行<span>ENTER</span></button>
+   <button id="cruise" class="secondary"><svg viewBox="0 0 24 24"><path d="M3 7h13v10H3zM16 10l5-3v10l-5-3" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>自动巡航</button>
+  </div>
+ </section>
+ <div id="groundControls" class="help"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 飞行</span><span><kbd>SHIFT</kbd> 加速</span><span><kbd>SPACE</kbd> 开火</span><span><kbd>P</kbd> 摄影</span><span><kbd>H</kbd> 隐藏界面</span></div>
+ <div id="airControls" class="help"><span><kbd>WASD</kbd> 飞行</span><span><kbd>SHIFT</kbd> 加力</span><span><kbd>T</kbd> 追踪</span><span><kbd>SPACE</kbd> 机炮</span><span><kbd>E</kbd> 齐射</span><span><kbd>G</kbd> 僚机</span><span><kbd>Z</kbd><kbd>X</kbd> 横滚</span><span><kbd>P</kbd> 摄影</span></div>
+ <div id="mobileHelp">拖动屏幕飞行　·　长按开火或加速</div>
+ <div class="game" id="hud">
+   <canvas id="instruments"></canvas><div class="nav"><span id="phase"></span><div class="rail"><i id="pct"></i></div><b id="km"></b></div>
+   <div id="left"><div class="tiny" id="auto"></div><strong id="speed">000</strong><i> KM/H </i><div class="bar"><b id="boostBar"></b></div><span>推进能量</span></div>
+   <div id="right"><div id="score"></div><div class="bar"><b id="shieldBar"></b></div><span id="shield"></span></div>
+   <div id="aim"><span id="meters"></span><i></i></div>
+   <div id="enemy"><i></i><span id="threat"></span></div>
+   <div id="notify"></div><div id="tip"></div>
+   <div class="thumb"><button id="assistWing">僚机</button><button id="evade">横滚</button><button id="rocket">齐射</button><button id="turbo">加速</button><button id="fire">开火</button></div>
+ </div>
+ <div class="modal" id="panel">
+   <div class="over" id="caption"></div><h1 id="heading"></h1>
+   <div id="recap"></div>
+   <div class="actions"><button class="primary" id="ok"></button><button class="secondary" id="switch">切换任务</button><button id="home" class="secondary">返回机库</button></div>
+ </div>
+ <div id="photo"><span>摄影模式　 /　 拖动旋转　滚轮变焦　 H 隐藏界面　 P 返回</span></div>
+</div>
+
+<script type="module" src="./launch-21dc01f89af0.js"></script></html>
+
+<!--
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+-->
